@@ -10,6 +10,7 @@ export default function ProductsList({ onBuy }) {
       image: "/tarjeta.png",
       price: 39.99,
     },
+    /* Productos reservados para una futura etapa de venta.
     {
       id: 2,
       name: texts.product_2_name,
@@ -28,6 +29,7 @@ export default function ProductsList({ onBuy }) {
       image: "/llavero.png",
       price: 19.99,
     }
+    */
   ];
 
   return (
@@ -37,7 +39,7 @@ export default function ProductsList({ onBuy }) {
           {texts.products_list_title}
         </h2>
 
-        <div className="grid md:grid-cols-3 gap-10">
+        <div className={`grid gap-10 ${products.length === 1 ? "max-w-sm mx-auto" : "md:grid-cols-3"}`}>
           {products.map((p) => (
             <div
               key={p.id}
