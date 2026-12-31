@@ -25,6 +25,7 @@ export default function App() {
 
   const openBuyModal = (product) => {
     setSelectedProduct(product);
+    setDetailsOpen(false);
     setBuyOpen(true);
   };
 
@@ -61,6 +62,7 @@ export default function App() {
                   setSelectedProduct({
                     name: "Tarjeta NFC CABRÓN",
                     image: "/product.png",
+                    price: 39.99,
                     description: "Tarjeta NFC premium para compartir tu información con un toque."
                   });
                   setDetailsOpen(true);
