@@ -1,10 +1,11 @@
 import { useLanguage } from "../context/LanguageContext";
 import NfcIcon from "./NfcIcon";
+import { supportEmail } from "../legal/policies";
 
 export default function Contact() {
   const { texts, lang } = useLanguage();
   const es = lang === "ES";
-  const email = "contacto@cabronnfc.com";
+  const email = supportEmail;
   function handleSubmit(event) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
