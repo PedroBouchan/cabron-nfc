@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useMemo } from "react";
+import { createContext, useContext, useState, useMemo, useEffect } from "react";
 import es from "../languages/es.json";
 import en from "../languages/en.json";
 
@@ -20,6 +20,8 @@ const LanguageContext = createContext(defaultValue);
 
 export function LanguageProvider({ children }) {
   const [lang, setLang] = useState("ES");
+
+  useEffect(() => { document.documentElement.lang = lang.toLowerCase(); }, [lang]);
 
   const texts = useMemo(() => (lang === "ES" ? es : en), [lang]);
 
