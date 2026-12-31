@@ -1,14 +1,15 @@
+import NfcIcon from "./NfcIcon";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function Product({ onBuy, onDetails }) {
-  const { texts } = useLanguage();
+  const { texts, lang } = useLanguage();
 
   return (
-    <section id="product" className="w-full py-28 px-6 bg-black">
-      <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+    <section id="product" className="w-full py-16 md:py-24 px-6 bg-black">
+      <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-center">
 
         {/* IMAGEN DEL PRODUCTO */}
-        <div className="flex justify-center animate-fadeIn relative">
+        <div className="flex justify-center animate-fadeIn relative isolate">
           <div className="absolute inset-0 flex items-center justify-center -z-10">
             <div className="w-[350px] h-[350px] bg-nfcblue/20 blur-[100px] rounded-full"></div>
           </div>
@@ -16,7 +17,7 @@ export default function Product({ onBuy, onDetails }) {
           <img
             src="/product.png"
             alt="CABRÓN NFC"
-            className="w-80 h-52 object-cover rounded-2xl border border-white/10 shadow-xl"
+            className="w-full aspect-[3/2] object-cover rounded-2xl border border-white/10 shadow-[0_20px_70px_rgba(0,122,255,0.14)]"
           />
         </div>
 
@@ -31,19 +32,22 @@ export default function Product({ onBuy, onDetails }) {
             {texts.product_desc}
           </p>
 
-          <ul className="space-y-3 text-white/70">
-            <li>• {texts.product_bullet_1}</li>
-            <li>• {texts.product_bullet_2}</li>
-            <li>• {texts.product_bullet_3}</li>
-            <li>• {texts.product_bullet_4}</li>
+          <ul className="grid gap-3 text-white/[.75]">
+            {[texts.product_bullet_1, texts.product_bullet_2, texts.product_bullet_3, texts.product_bullet_4].map((bullet) => (
+              <li key={bullet} className="flex items-center gap-3"><NfcIcon name="check" className="w-5 h-5 text-nfcblue shrink-0"/>{bullet}</li>
+            ))}
           </ul>
+          <div className="flex items-baseline gap-3">
+            <strong className="text-4xl tracking-tight">$39.99</strong>
+            <span className="text-sm text-white/[.55]">USD · {lang === "ES" ? "Más envío" : "Plus shipping"}</span>
+          </div>
 
-          <div className="flex gap-4 pt-4">
+          <div className="flex flex-wrap gap-3 pt-2">
 
             {/* COMPRAR AHORA → abre modal de compra */}
             <button
               onClick={onBuy}
-              className="px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-nfcblue hover:text-white transition"
+              className="px-6 py-3 rounded-full bg-nfcblue text-white font-semibold hover:bg-blue-600 transition"
             >
               {texts.product_buy}
             </button>
