@@ -16,7 +16,7 @@ function DemoPhone({ step, es }) {
             {step === 3 && <span className="inline-flex text-nfcblue"><NfcIcon name="edit" className="w-4 h-4"/></span>}
           </div>}
       </div>
-      {step === 1 && <img src="/tarjeta.png" alt="" className="absolute z-20 w-28 h-[70px] object-cover rounded-md shadow-xl nfc-tap translate-x-14 translate-y-9"/>}
+      {step === 1 && <img src="/tarjeta-nfc-transparent.png" alt="" className="absolute z-20 w-32 h-auto object-contain nfc-tap translate-x-14 translate-y-9"/>}
     </div>
   );
 }
