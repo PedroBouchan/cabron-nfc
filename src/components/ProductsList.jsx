@@ -1,7 +1,9 @@
+import { Link } from "react-router-dom";
+import CustomCard from "./CustomCard";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function ProductsList({ onBuy }) {
-  const { texts } = useLanguage();
+  const { texts, lang } = useLanguage();
 
   const products = [
     {
@@ -32,49 +34,33 @@ export default function ProductsList({ onBuy }) {
     */
   ];
 
+  const es = lang === "ES";
   return (
-    <section id="products" className="w-full py-28 px-6 bg-black">
+    <section id="products" className="nfc-section py-16 md:py-24 px-6 bg-black">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold mb-10 text-center">
-          {texts.products_list_title}
-        </h2>
-
-        <div className={`grid gap-10 ${products.length === 1 ? "max-w-sm mx-auto" : "md:grid-cols-3"}`}>
+        <div className="nfc-heading text-center mb-10"><h2 className="text-3xl md:text-5xl font-bold tracking-tight">{es ? "Elige tu tarjeta" : "Choose your card"}</h2></div>
+        <div className="grid md:grid-cols-2 gap-6">
           {products.map((p) => (
-            <div
-              key={p.id}
-              className="bg-white/5 border border-white/10 rounded-xl p-5 hover:border-nfcblue transition cursor-pointer"
-              onClick={() => onBuy(p)}
-            >
-              <img
-                src={p.image}
-                alt={p.name}
-                className="w-full h-48 object-cover rounded-lg mb-4"
-              />
-              <h3 className="text-xl font-semibold">{p.name}</h3>
-              <p className="text-white/60">${p.price}</p>
-            </div>
+            <article key={p.id} className="nfc-panel overflow-hidden flex flex-col">
+              <div className="aspect-[16/9] bg-graphite overflow-hidden"><img src={p.image} alt={p.name} className="w-full h-full object-cover transition duration-700 hover:scale-105" /></div>
+              <div className="p-6 md:p-8 flex flex-col flex-1 gap-4">
+                <h3 className="text-2xl font-bold">{p.name}</h3>
+                <p className="text-white/[.65] leading-relaxed">{texts.product_1_desc}</p>
+                <div className="mt-auto pt-2"><strong className="text-3xl">${p.price.toFixed(2)}</strong> <span className="text-sm text-white/50">USD</span></div>
+                <button onClick={() => onBuy(p)} className="nfc-primary">{texts.nav_buy}</button>
+              </div>
+            </article>
           ))}
+          <article className="nfc-panel overflow-hidden flex flex-col">
+            <div className="aspect-[16/9] overflow-hidden flex items-center justify-center p-6 relative bg-[radial-gradient(ellipse_at_center,#11294a,#080a0d_75%)]"><CustomCard label={es ? "TU MARCA" : "YOUR BRAND"}/></div>
+            <div className="p-6 md:p-8 flex flex-col flex-1 gap-4">
+              <h3 className="text-2xl font-bold">{es ? "Tarjeta NFC Personalizada" : "Custom NFC Card"}</h3>
+              <p className="text-white/[.65] leading-relaxed">{es ? "Tu identidad, tus colores y tu logotipo. Diseñada especialmente para tu marca, negocio o profesión." : "Your identity, colors and logo. Designed especially for your brand, business or profession."}</p>
+              <strong className="text-3xl mt-auto pt-2">{es ? "A cotizar" : "Request a quote"}</strong>
+              <Link to="/personalizada" className="nfc-secondary text-center">{es ? "Personalizar mi tarjeta" : "Customize my card"}</Link>
+            </div>
+          </article>
         </div>
-
-        {/* ⭐ SECCIÓN INTRODUCTORIA TARJETA PERSONALIZADA */}
-        <div className="mt-20 text-center bg-white/5 border border-white/10 rounded-xl p-10">
-          <h3 className="text-3xl font-bold mb-4">
-            Tarjeta Personalizada Premium
-          </h3>
-
-          <p className="text-white/60 max-w-xl mx-auto mb-6">
-            Diseñada especialmente para tu marca, negocio o profesión.
-          </p>
-
-          <a
-            href="/personalizada"
-            className="inline-block px-6 py-3 bg-white text-black font-semibold rounded-lg hover:bg-neutral-200 transition"
-          >
-            Ver más
-          </a>
-        </div>
-
       </div>
     </section>
   );
