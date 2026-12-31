@@ -31,7 +31,7 @@ export default function LegalPage({ policy }) {
         <div className="max-w-6xl mx-auto">
           <Link to="/#hero" className="text-sm text-blue-300 inline-block mb-8 hover:underline">{es ? "← Volver al inicio" : "← Back to home"}</Link>
           <header className="max-w-3xl mb-10">
-            <p className="text-sm text-white/55 mb-4">{es ? "Última revisión: 31 de diciembre de 2026" : "Last reviewed: December 31, 2026"}</p>
+            <p className="text-sm text-white/55 mb-4">{es ? (policyDraft ? "Última revisión: 31 de diciembre de 2026" : "Vigente desde el 31 de diciembre de 2026") : (policyDraft ? "Last reviewed: December 31, 2026" : "Effective December 31, 2026")}</p>
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">{policy.title[i]}</h1>
             <p className="mt-5 text-lg text-white/70 leading-relaxed">{policy.intro[i]}</p>
             {policyDraft && <p role="status" className="mt-5 rounded-xl px-4 py-3 bg-amber-400/10 border border-amber-300/30 text-amber-200 text-sm">{es ? "Borrador para revisión del comercio. No es una política vigente hasta su aprobación." : "Draft for merchant review. Not an effective policy until approved."}</p>}
