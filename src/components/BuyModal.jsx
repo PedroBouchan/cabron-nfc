@@ -1,93 +1,38 @@
-import  { useState } from "react";
+import { useState } from "react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function BuyModal({ open, onClose, product }) {
-
-  // ⭐ Hooks SIEMPRE van arriba
-  const [shipping, setShipping] = useState("standard");
-
-  // ⭐ Luego puedes hacer returns condicionales
+  const { lang, texts } = useLanguage();
+  const es = lang === "ES";
+  const [shipping,setShipping] = useState("standard");
+  const [loading,setLoading] = useState(false);
+  const [error,setError] = useState("");
   if (!open || !product) return null;
-
-  const handleCheckout = async () => {
+  const price = 39.99;
+  const total = price + (shipping === "express" ? 9.99 : 4.99);
+  async function handleCheckout() {
+    if (loading) return;
+    setLoading(true); setError("");
     try {
-      const response = await fetch(
-        "https://cabron-nfc.vercel.app/api/checkout",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: product.name,
-            price: product.price,
-            shipping: shipping, // ⭐ Enviamos envío al backend
-          }),
-        }
-      );
-
+      const response = await fetch("https://cabron-nfc.vercel.app/api/checkout",{
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({sku:"cabron-card",name:"Tarjeta NFC CABRÓN",price,shipping})
+      });
       const data = await response.json();
-
-      if (!response.ok) {
-        alert(data.error || "Error en el servidor");
-        return;
-      }
-
-      if (!data.url) {
-        alert("No se recibió URL de Stripe");
-        return;
-      }
-
+      if (!response.ok || !data.url) throw new Error("Checkout failed");
       window.location.href = data.url;
-
-    } catch (error) {
-      console.error("❌ Error en checkout:", error);
-      alert("Hubo un problema al procesar el pago.");
-    }
-  };
-
-  return (
-    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[999]">
-      <div className="bg-black border border-white/10 rounded-2xl p-8 w-[90%] max-w-md space-y-6 animate-fadeIn">
-
-        <h2 className="text-2xl font-bold">Completa tu compra</h2>
-
-        {/* PRODUCTO */}
-        <div className="space-y-2">
-          <label className="text-white/70 text-sm">Producto</label>
-          <div className="w-full bg-black border border-white/20 rounded-lg p-3">
-            {product.name} — ${product.price}
-          </div>
-        </div>
-
-        {/* ENVÍO */}
-        <div className="space-y-2">
-          <label className="text-white/70 text-sm">Método de envío</label>
-          <select
-            className="w-full bg-black border border-white/20 rounded-lg p-3"
-            value={shipping}
-            onChange={(e) => setShipping(e.target.value)}
-          >
-            <option value="standard">Envío estándar — $4.99</option>
-            <option value="express">Envío express — $9.99</option>
-          </select>
-        </div>
-
-        {/* BOTONES */}
-        <div className="flex gap-4 pt-4">
-          <button
-            onClick={onClose}
-            className="w-full py-3 rounded-full border border-white/20 text-white hover:border-nfcblue hover:text-nfcblue transition"
-          >
-            Cancelar
-          </button>
-
-          <button
-            onClick={handleCheckout}
-            className="w-full py-3 rounded-full bg-white text-black font-semibold hover:bg-nfcblue hover:text-white transition"
-          >
-            Proceder al pago
-          </button>
-        </div>
-
-      </div>
+    } catch {
+      setError(es?"No pudimos iniciar el pago. Intenta nuevamente.":"Could not start checkout. Please try again.");
+    } finally { setLoading(false); }
+  }
+  return <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-[999] p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="checkout-title" className="nfc-panel w-full max-w-md max-h-[90vh] overflow-y-auto p-6 md:p-8 space-y-5">
+      <h2 id="checkout-title" className="text-2xl font-bold">{es?"Completa tu compra":"Complete your purchase"}</h2>
+      <div className="flex gap-4 items-center"><img className="w-24 h-16 object-cover rounded-lg" src="/tarjeta.png" alt={texts.product_1_name}/><div><p className="font-semibold">{texts.product_1_name}</p><p className="text-white/[.65]">$39.99 USD</p></div></div>
+      <label className="block text-sm text-white/70">{es?"Envío dentro de EE. UU.":"Shipping within the US"}<select className="nfc-field mt-2" value={shipping} onChange={e=>setShipping(e.target.value)} disabled={loading}><option value="standard">{es?"Estándar":"Standard"} — $4.99</option><option value="express">{es?"Exprés":"Express"} — $9.99</option></select></label>
+      <div className="border-t border-white/10 pt-4 flex justify-between items-center"><span className="text-white/70">{es?"Total antes de impuestos":"Total before taxes"}</span><strong className="text-2xl">${total.toFixed(2)} USD</strong></div>
+      {error && <p role="alert" className="text-red-300 text-sm">{error}</p>}
+      <div className="grid grid-cols-2 gap-3"><button disabled={loading} className="nfc-secondary" onClick={()=>{setError("");onClose();}}>{es?"Cancelar":"Cancel"}</button><button disabled={loading} className="nfc-primary disabled:opacity-50" onClick={handleCheckout}>{loading?(es?"Cargando…":"Loading…"):(es?"Ir al pago":"Checkout")}</button></div>
     </div>
-  );
+  </div>;
 }
