@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CustomCard from "../components/CustomCard";
 import NfcIcon from "../components/NfcIcon";
+import { supportEmail } from "../legal/policies";
 export default function Personalizada() {
   const { lang } = useLanguage();
   const es = lang === "ES";
@@ -15,7 +16,7 @@ export default function Personalizada() {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
     const body = [t("Marca","Brand")+": "+brand, "Email: "+d.get("email"), t("Enlace","Link")+": "+d.get("link"), t("Colores","Colors")+": "+color+" / "+accent, t("Cantidad","Quantity")+": "+d.get("quantity"), t("Detalles","Details")+": "+d.get("details")].join("\n");
-    window.location.href="mailto:contacto@cabronnfc.com?subject="+encodeURIComponent(t("Cotización tarjeta personalizada","Custom card quote"))+"&body="+encodeURIComponent(body);
+    window.location.href="mailto:"+supportEmail+"?subject="+encodeURIComponent(t("Cotización tarjeta personalizada","Custom card quote"))+"&body="+encodeURIComponent(body);
   }
   return <div className="bg-black min-h-screen text-white">
     <Navbar/>
