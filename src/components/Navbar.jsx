@@ -1,215 +1,33 @@
 import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
-import { useLocation } from "react-router-dom";
 
 export default function Navbar({ onBuy }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
   const { lang, setLang, texts } = useLanguage();
-  const location = useLocation(); // ⭐ Detectar ruta actual
-
-  // Scroll suave a secciones
-  const handleScroll = (id) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.scrollIntoView({ behavior: "smooth" });
-    setOpen(false);
-  };
-
-  // Detectar scroll
+  const location = useLocation();
+  const es = lang === "ES";
+  const links = [["hero",texts.nav_home],["product",texts.nav_product],["benefits",texts.nav_benefits],["contact",texts.nav_contact]];
   useEffect(() => {
-    const handleScrollEvent = () => {
-      setScrolled(window.scrollY > 10);
-    };
-    window.addEventListener("scroll", handleScrollEvent);
-    return () => window.removeEventListener("scroll", handleScrollEvent);
+    const update = () => setScrolled(window.scrollY > 10);
+    update(); window.addEventListener("scroll",update);
+    return () => window.removeEventListener("scroll",update);
   }, []);
-
-  return (
-    <nav
-      className={`w-full fixed top-0 left-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-black/90 backdrop-blur-md border-b border-white/10"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-
-        {/* LOGO */}
-        <h1
-          className="text-xl font-bold tracking-widest cursor-pointer"
-          onClick={() => handleScroll("hero")}
-        >
-          CABRÓN NFC
-        </h1>
-
-        {/* DESKTOP MENU */}
-        <div className="hidden md:flex items-center gap-10 text-sm tracking-wide">
-
-          <ul className="flex gap-10">
-            <li
-              className="hover:text-nfcblue transition cursor-pointer"
-              onClick={() => handleScroll("hero")}
-            >
-              {texts.nav_home}
-            </li>
-
-            <li
-              className="hover:text-nfcblue transition cursor-pointer"
-              onClick={() => handleScroll("product")}
-            >
-              {texts.nav_product}
-            </li>
-
-            <li
-              className="hover:text-nfcblue transition cursor-pointer"
-              onClick={() => handleScroll("benefits")}
-            >
-              {texts.nav_benefits}
-            </li>
-
-            {/* ⭐ BOTÓN PERSONALIZADA CON ESTADO ACTIVO */}
-            <li
-              className={`cursor-pointer flex items-center ${
-                location.pathname === "/personalizada"
-                  ? "text-nfcblue font-bold"
-                  : "hover:text-nfcblue"
-              }`}
-              onClick={() => (window.location.href = "/personalizada")}
-            >
-              <span className="px-4 py-[6px] rounded-full bg-white text-black font-semibold hover:bg-nfcblue hover:text-white transition leading-none">
-                Personalizada
-              </span>
-            </li>
-
-            <li
-              className="hover:text-nfcblue transition cursor-pointer"
-              onClick={() => handleScroll("contact")}
-            >
-              {texts.nav_contact}
-            </li>
-          </ul>
-
-          {/* SELECTOR DE IDIOMA */}
-          <div className="flex gap-2 items-center">
-            <button
-              onClick={() => setLang("ES")}
-              className={`text-sm ${
-                lang === "ES" ? "text-nfcblue font-bold" : "text-white/60"
-              }`}
-            >
-              ES
-            </button>
-            <span className="text-white/40">|</span>
-            <button
-              onClick={() => setLang("EN")}
-              className={`text-sm ${
-                lang === "EN" ? "text-nfcblue font-bold" : "text-white/60"
-              }`}
-            >
-              EN
-            </button>
-          </div>
-
-          {/* BOTÓN COMPRAR AHORA */}
-          <button
-            onClick={onBuy}
-            className="px-4 py-2 rounded-full bg-white text-black font-semibold hover:bg-nfcblue hover:text-white transition"
-          >
-            {texts.nav_buy}
-          </button>
-        </div>
-
-        {/* MOBILE BUTTON */}
-        <button
-          className="md:hidden text-2xl"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? "✕" : "☰"}
-        </button>
-      </div>
-
-      {/* MOBILE MENU */}
-      {open && (
-        <div className="md:hidden bg-black/95 border-t border-white/10">
-          <ul className="flex flex-col text-center py-4 text-lg">
-
-            <li
-              className="py-3 hover:text-nfcblue transition cursor-pointer"
-              onClick={() => handleScroll("hero")}
-            >
-              {texts.nav_home}
-            </li>
-
-            <li
-              className="py-3 hover:text-nfcblue transition cursor-pointer"
-              onClick={() => handleScroll("product")}
-            >
-              {texts.nav_product}
-            </li>
-
-            <li
-              className="py-3 hover:text-nfcblue transition cursor-pointer"
-              onClick={() => handleScroll("benefits")}
-            >
-              {texts.nav_benefits}
-            </li>
-
-            {/* ⭐ MOBILE: BOTÓN PERSONALIZADA ACTIVO */}
-            <li
-              className={`py-3 cursor-pointer ${
-                location.pathname === "/personalizada"
-                  ? "text-nfcblue font-bold"
-                  : "hover:text-nfcblue"
-              }`}
-              onClick={() => {
-                window.location.href = "/personalizada";
-                setOpen(false);
-              }}
-            >
-              Personalizada
-            </li>
-
-            <li
-              className="py-3 hover:text-nfcblue transition cursor-pointer"
-              onClick={() => handleScroll("contact")}
-            >
-              {texts.nav_contact}
-            </li>
-          </ul>
-
-          {/* SELECTOR DE IDIOMA MOBILE */}
-          <div className="flex justify-center gap-4 py-3">
-            <button
-              onClick={() => setLang("ES")}
-              className={`text-sm ${
-                lang === "ES" ? "text-nfcblue font-bold" : "text-white/60"
-              }`}
-            >
-              ES
-            </button>
-            <button
-              onClick={() => setLang("EN")}
-              className={`text-sm ${
-                lang === "EN" ? "text-nfcblue font-bold" : "text-white/60"
-              }`}
-            >
-              EN
-            </button>
-          </div>
-
-          {/* BOTÓN COMPRAR AHORA MOBILE */}
-          <div className="pb-4 flex justify-center">
-            <button
-              onClick={onBuy}
-              className="px-6 py-2 rounded-full bg-white text-black font-semibold hover:bg-nfcblue hover:text-white transition"
-            >
-              {texts.nav_buy}
-            </button>
-          </div>
-        </div>
-      )}
-    </nav>
-  );
+  useEffect(() => {
+    const id = location.hash.slice(1);
+    if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({behavior:"smooth"}));
+    else window.scrollTo(0,0);
+  }, [location.pathname,location.hash]);
+  const language = <div className="flex gap-2 items-center" aria-label={es ? "Idioma" : "Language"}>{["ES","EN"].map(l => <button type="button" key={l} onClick={() => setLang(l)} aria-pressed={lang===l} className={lang===l?"text-nfcblue font-bold":"text-white/60"}>{l}</button>)}</div>;
+  const buy = onBuy ? <button onClick={() => {setOpen(false);onBuy();}} className="px-5 py-2 rounded-full bg-white text-black font-semibold hover:bg-nfcblue hover:text-white transition">{texts.nav_buy}</button> : <Link onClick={() => setOpen(false)} to="/#products" className="px-5 py-2 rounded-full bg-white text-black font-semibold hover:bg-nfcblue hover:text-white transition">{texts.nav_buy}</Link>;
+  const renderLinks = () => <>{links.slice(0,3).map(([id,label]) => <Link key={id} onClick={() => setOpen(false)} to={"/#"+id} className="hover:text-nfcblue transition">{label}</Link>)}<Link onClick={() => setOpen(false)} to="/personalizada" aria-current={location.pathname==="/personalizada"?"page":undefined} className={"px-4 py-1.5 rounded-full font-semibold transition "+(location.pathname==="/personalizada"?"bg-nfcblue text-white":"bg-white text-black hover:bg-nfcblue hover:text-white")}>{es?"Personalizada":"Custom"}</Link><Link onClick={() => setOpen(false)} to="/#contact" className="hover:text-nfcblue transition">{texts.nav_contact}</Link></>;
+  return <nav className={"w-full fixed top-0 left-0 z-50 transition-all duration-300 "+(scrolled||location.pathname!=="/"?"bg-black/90 backdrop-blur-md border-b border-white/10":"bg-transparent")}>
+    <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+      <Link to="/#hero" onClick={() => setOpen(false)} className="text-xl font-bold tracking-widest whitespace-nowrap">CABRÓN NFC</Link>
+      <div className="hidden lg:flex items-center gap-6 xl:gap-9 text-sm">{renderLinks()}{language}{buy}</div>
+      <button type="button" className="lg:hidden text-2xl" onClick={() => setOpen(v=>!v)} aria-expanded={open} aria-label={es?"Menú":"Menu"}>{open?"✕":"☰"}</button>
+    </div>
+    {open && <div className="lg:hidden bg-black/95 border-t border-white/10 py-6 px-6 flex flex-col items-center gap-5">{renderLinks()}{language}{buy}</div>}
+  </nav>;
 }
