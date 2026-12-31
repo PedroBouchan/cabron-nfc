@@ -16,6 +16,9 @@ import ProductDetailsModal from "./components/ProductDetailsModal";
 import Success from "./pages/Success";
 import Cancel from "./pages/Cancel";
 import Personalizada from "./pages/Personalizada";
+import LegalPage from "./pages/LegalPage";
+import CookieNotice from "./components/CookieNotice";
+import { policies } from "./legal/policies";
 
 
 export default function App() {
@@ -105,7 +108,9 @@ export default function App() {
         <Route path="/personalizada" element={<Personalizada />} />
 
 
+        {policies.map(policy => <Route key={policy.path} path={policy.path} element={<LegalPage policy={policy} />} />)}
       </Routes>
+      <CookieNotice />
     </BrowserRouter>
   );
 }
