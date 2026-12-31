@@ -1,4 +1,4 @@
-// Bilingual policy content for owner review before publication.
+// Bilingual storefront policies approved by the merchant on December 31, 2026.
 export const policies = [
   {
     "path": "/terminos",
@@ -160,8 +160,8 @@ export const policies = [
           "Privacy signals and changes"
         ],
         [
-          "La tienda no emplea actualmente un sistema propio de seguimiento publicitario entre sitios y no interpreta de manera específica la señal Do Not Track del navegador. Proveedores externos pueden tratar información técnica según sus propias políticas. Si se incorporan tecnologías opcionales o cambian nuestras prácticas, actualizaremos esta política y ofreceremos las opciones que correspondan antes de activarlas. Publicaremos aquí la fecha de revisión.",
-          "The store currently has no proprietary cross-site advertising tracking system and does not specifically respond to the browser's Do Not Track signal. Third-party providers may process technical information under their own policies. If optional technologies are added or our practices change, we will update this policy and provide any applicable choices before enabling them. We will post the revision date here."
+          "La tienda no emplea actualmente un sistema propio de seguimiento publicitario entre sitios y no interpreta de manera específica la señal Do Not Track del navegador. Proveedores externos pueden tratar información técnica según sus propias políticas; los servicios de pago enlazados pueden recopilar información sobre actividades a lo largo del tiempo y en distintos sitios. Si se incorporan tecnologías opcionales o cambian nuestras prácticas, actualizaremos esta política y ofreceremos las opciones que correspondan antes de activarlas. Publicaremos aquí la fecha de revisión.",
+          "The store currently has no proprietary cross-site advertising tracking system and does not specifically respond to the browser's Do Not Track signal. Third-party providers may process technical information under their own policies; linked payment services may collect information about activity over time and across different sites. If optional technologies are added or our practices change, we will update this policy and provide any applicable choices before enabling them. We will post the revision date here."
         ]
       ]
     ]
@@ -347,7 +347,7 @@ export const policies = [
   }
 ];
 export const supportEmail = "support@bouchanlink.com";
-export const policyDraft = true;
+export const policyDraft = false;
 
 export function resetCookieNotice() {
   try { localStorage.removeItem("cabron-nfc-cookie-notice-v1"); } catch { /* browser storage disabled */ }
