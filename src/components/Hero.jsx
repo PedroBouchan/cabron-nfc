@@ -17,10 +17,10 @@ export default function Hero({ onBuy }) {
             key={i}
             className="absolute w-1 h-1 bg-nfcblue/60 rounded-full animate-particle"
             style={{
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${3 + Math.random() * 5}s`,
+              top: `${((i * 37 + 19) % 100)}%`,
+              left: `${((i * 61 + 7) % 100)}%`,
+              animationDelay: `${((i * 13) % 50) / 10}s`,
+              animationDuration: `${3 + ((i * 17 + 5) % 50) / 10}s`,
             }}
           ></div>
         ))}

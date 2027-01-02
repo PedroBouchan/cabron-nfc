@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { platformUrl } from "../digital/client";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function BuyModal({ open, onClose, product }) {
@@ -14,13 +15,7 @@ export default function BuyModal({ open, onClose, product }) {
     if (loading) return;
     setLoading(true); setError("");
     try {
-      const response = await fetch("https://cabron-nfc.vercel.app/api/checkout",{
-        method:"POST", headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({sku:"cabron-card",name:"Tarjeta NFC CABRÓN",price,shipping})
-      });
-      const data = await response.json();
-      if (!response.ok || !data.url) throw new Error("Checkout failed");
-      window.location.href = data.url;
+      window.location.assign(platformUrl('/mi-tarjeta?buy=standard&shipping='+shipping+'&lang='+lang));
     } catch {
       setError(es?"No pudimos iniciar el pago. Intenta nuevamente.":"Could not start checkout. Please try again.");
     } finally { setLoading(false); }
@@ -33,7 +28,7 @@ export default function BuyModal({ open, onClose, product }) {
       <div className="border-t border-white/10 pt-4 flex justify-between items-center"><span className="text-white/70">{es?"Total antes de impuestos":"Total before taxes"}</span><strong className="text-2xl">${total.toFixed(2)} USD</strong></div>
       <p className="text-xs text-white/70 leading-relaxed">{es?"Antes de pagar, revisa nuestras políticas:":"Before paying, review our policies:"} <a href={"/terminos?lang="+lang} target="_blank" rel="noopener noreferrer" className="text-blue-300 underline">{es?"Términos":"Terms"}</a> · <a href={"/envios?lang="+lang} target="_blank" rel="noopener noreferrer" className="text-blue-300 underline">{es?"Envíos":"Shipping"}</a> · <a href={"/devoluciones?lang="+lang} target="_blank" rel="noopener noreferrer" className="text-blue-300 underline">{es?"Devoluciones":"Returns"}</a> · <a href={"/privacidad?lang="+lang} target="_blank" rel="noopener noreferrer" className="text-blue-300 underline">{es?"Privacidad":"Privacy"}</a>.</p>
       {error && <p role="alert" className="text-red-300 text-sm">{error}</p>}
-      <div className="grid grid-cols-2 gap-3"><button disabled={loading} className="nfc-secondary" onClick={()=>{setError("");onClose();}}>{es?"Cancelar":"Cancel"}</button><button disabled={loading} className="nfc-primary disabled:opacity-50" onClick={handleCheckout}>{loading?(es?"Cargando…":"Loading…"):(es?"Ir al pago":"Checkout")}</button></div>
+      <div className="grid grid-cols-2 gap-3"><button disabled={loading} className="nfc-secondary" onClick={()=>{setError("");onClose();}}>{es?"Cancelar":"Cancel"}</button><button disabled={loading} className="nfc-primary disabled:opacity-50" onClick={handleCheckout}>{loading?(es?"Cargando…":"Loading…"):(es?"Continuar":"Continue")}</button></div>
     </div>
   </div>;
 }

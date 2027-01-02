@@ -1,102 +1,24 @@
-# React + Vite
+# CABRÓN NFC
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Independent NFC storefront and digital card platform. React/Vite · Vercel Functions · Stripe · a dedicated Supabase project. Bouchan Link is not a dependency. The existing physical custom-card quote page remains separate.
 
-Currently, two official plugins are available:
+## Product flows
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Standard:** $39.99 + existing US shipping ($4.99 standard / $9.99 express), plus applicable tax. Buyer signs in by verified email code, completes Stripe Checkout; a verified paid session provisions one private digital profile. Three template choices, name, photo, title, business, phone, email, WhatsApp, website, bio and up to 20 custom links. CABRÓN NFC branding.
+- **Exclusive:** buyer requests a design quote in their account. Administrator sets the agreed product total (includes a standard physical card; separately quoted custom printed cards stay on `/personalizada`). Buyer reviews and pays through Stripe. The exclusive profile permits its own cover, logo and colors and does not display CABRÓN NFC branding. Custom layout beyond these controls requires separate design work; no automatic bespoke artwork is promised. Quote status is available inside the account; communicate agreed design, price and timing to the customer directly (automatic quote email notifications are not included).
+- **Fulfillment:** after payment, the administrator sees the stable `/c/<uuid>` link, checkout session ID and order state. Shipping details are in Stripe; program the physical card with that URL via NFC Tools (write URL, test iPhone and Android), then mark programmed/shipped. Profile can be edited without rewriting the physical NFC tag. Do not lock tags until fulfillment tests pass. Only published profiles expose public fields. Buyer can unpublish independently.
 
-## React Compiler
+## Required deployment steps — do not merge into production until verified
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Create an independent Supabase project for CABRÓN NFC (do **not** use Bouchan Link’s database). Run `db/cabron-nfc.sql` in SQL Editor. This creates the tables and denies direct access to browser roles; all reads/writes use the server-side API with explicit authorization. Never expose service role key to client or GitHub.
+2. Enable Email authentication with email confirmation and configure the Magic Link / confirmation templates to show `{{ .Token }}` (one-time code), not just a link. Set a dedicated SMTP provider and verify sender/domain; Supabase's default SMTP is restricted to project team addresses, not production customers. Configure OTP rate limits, expiry and authorized Site URL. Test both new and returning users; do not disable email verification. Reference: https://supabase.com/docs/guides/auth/auth-email-templates and https://supabase.com/docs/guides/auth/auth-smtp.
+3. In Vercel configure the variables in `.env.example` for a test/preview deployment first. `CABRON_SITE_URL` must match the exact HTTPS origin of that deployment; use a stable preview alias. `CABRON_ADMIN_EMAIL` must be Pedro's chosen verified admin email. `VITE_CABRON_SITE_URL` is the **public** canonical base used for links; set it to the preview origin when testing, and the production canonical origin when going live. Only that public variable may be exposed to Vite. Do not share credentials in chat or commit them. Vercel is the canonical digital platform; Netlify storefront links redirect to it.
+4. In Stripe test mode create a webhook destination at `https://<preview-host>/api/webhook` for `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Add its signing secret to Vercel. The handler verifies Stripe's signature on the raw body before processing, and stores each paid session only once; return-page confirmation also checks ownership and payment. Configure Stripe email receipts and notification preferences. Checkout does not promise email receipts until configured. For production, decide tax registrations and configure Stripe Tax where required; set `CABRON_STRIPE_TAX=true` only after configuration and test tax totals. Ensure the terms match actual practices. No live payments are needed for testing.
+5. End-to-end acceptance: use Stripe test cards; test standard checkout, failure/cancel, repeated webhook, exclusive quote/price approval/payment, unauthorized edits, private/public URLs, vCard with photo and social links on iOS/Android/Outlook, account re-entry, admin order list, NFC programming and privacy/unpublish. Test missing/expired OTP and abandoned quote checkout. Confirm the Vercel API paths are routed as functions (not index.html), including webhook. Test both storefront hosts and language switching.
+6. Before live sales, approve the commercial price structure and policy updates, stock/fulfillment workflow (inventory is not enforced automatically), refund/revocation procedure (manual handling via Stripe/support), sender and administrator address. Then set the live Stripe secret and live webhook secret, switch canonical URLs to production (ideally the durable branded domain before encoding cards), redeploy and perform final tests. Never mix test and live data or keys; use a separate test Supabase project or remove test records before production. Do not encode the preview link onto cards sold to customers.
 
-## Expanding the ESLint configuration
+## Development
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+`npm ci`, `npm run dev`, `npm run build`, `npm run lint`, `npm test`. Vite serves the frontend only; use `vercel dev` or a separate HTTPS preview deployment for real API calls and secure cookies. Local automated tests mock the database and payment inputs; they do not represent an actual Stripe or Supabase transaction. Public profile URLs are noindexed and can be shared, but copies of contact details already saved by others cannot be recalled.
 
-
-
-cabron-nfc/
-│
-├── index.html                
-│
-│
-├── .env.local
-│
-├── .gitignore
-│
-├── eslint.config.js
-│
-├── package-lock-json
-│
-├── package.json
-│
-├── postcss.config.js
-│
-├── README.md
-│
-├── tailwind.config.js
-│
-├── vite.config.js               
-│                          
-│
-├── .vercel/
-│   ├── project.json
-│   └── README.txt          
-│
-├── api/
-│   └── checkout.js                   
-│
-├── dist/
-│              
-│
-├── node_modules/
-│                  
-│
-├── public/
-│   ├── caja.png           
-│   ├── favicon.svg              
-│   ├── hero.png            
-│   ├── icons.svg           
-│   ├── llavero.png         
-│   ├── product.png           
-│   ├── pulsera.png       
-│   ├── sticker.png        
-│   └── tarjeta.png 
-│                  
-│
-├── src/
-│
-│     └── App.css
-│     │
-│     └── App.jsx 
-      └── index.css
-│     │
-│     └──main.jsx              
-│                
-│
-│     └──assets/
-│         └──hero.png 
-│     ├────components/
-           ├── Benefits.jsx          
-           ├── BuyModal.jsx              
-           ├── Contact.jsx           
-           ├── Footer.jsx           
-           ├── Hero.jsx         
-           ├── HowitWorks.jsx          
-           ├── Navbar.jsx      
-           ├── Product.jsx  
-           ├── ProductDetailsModal.jsx      
-           ├── ProductsList.jsx      
-           └── Testimonials.jsx               
-      ├────context/
-            ├── LanguageContext.jsx  
-      ├────Language/
-            ├── en.json 
-            ├── es.json        
-      ├────utils/
-            ├── scrollTo.js
-
-    
-           
+All secrets are server-side. Database access and account verification are required before checkout; no fake successful-payment page is used. No card or profile data is stored in Bouchan Link.

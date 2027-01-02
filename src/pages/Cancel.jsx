@@ -21,10 +21,10 @@ export default function Cancel() {
 
       {/* BOTÓN */}
       <a 
-        href="/"
+        href="/mi-tarjeta"
         className="px-6 py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 transition-all"
       >
-        Volver al inicio
+        Volver a mi tarjeta
       </a>
 
     </div>
