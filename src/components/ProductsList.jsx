@@ -45,7 +45,7 @@ export default function ProductsList({ onBuy }) {
               <div className="aspect-[16/9] bg-graphite overflow-hidden"><img src={p.image} alt={p.name} className="w-full h-full object-cover transition duration-700 hover:scale-105" /></div>
               <div className="p-6 md:p-8 flex flex-col flex-1 gap-4">
                 <h3 className="text-2xl font-bold">{p.name}</h3>
-                <p className="text-white/[.65] leading-relaxed">{texts.product_1_desc}</p>
+                <p className="text-white/[.65] leading-relaxed">{texts.product_1_desc} {es ? "Incluye tu perfil digital estándar." : "Includes your standard digital profile."}</p>
                 <div className="mt-auto pt-2"><strong className="text-3xl">${p.price.toFixed(2)}</strong> <span className="text-sm text-white/50">USD</span></div>
                 <button onClick={() => onBuy(p)} className="nfc-primary">{texts.nav_buy}</button>
               </div>
@@ -62,6 +62,7 @@ export default function ProductsList({ onBuy }) {
           </article>
         </div>
       </div>
+    <div className="text-center mt-8"><Link to="/tarjetas-digitales" className="nfc-secondary">{es?"Comparar perfiles digitales estándar y exclusivo":"Compare standard and exclusive digital profiles"}</Link></div>
     </section>
   );
 }

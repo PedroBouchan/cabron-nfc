@@ -1,5 +1,8 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/" }
-  ]
+  "headers": [
+    { "source": "/c/:id", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Referrer-Policy", "value": "no-referrer" }] },
+    { "source": "/mi-tarjeta", "headers": [{ "key": "Referrer-Policy", "value": "no-referrer" }] },
+    { "source": "/success", "headers": [{ "key": "Referrer-Policy", "value": "no-referrer" }] }
+  ],
+  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/" }]
 }

@@ -1,0 +1,1 @@
+export const THEMES={midnight:{background:'#111822',foreground:'#f8fafc',accent:'#80baff',panel:'#202b3b'},ivory:{background:'#f4eee4',foreground:'#22201e',accent:'#79502d',panel:'#ffffff'},ocean:{background:'#073d46',foreground:'#e5fcff',accent:'#7de9df',panel:'#15525c'}};

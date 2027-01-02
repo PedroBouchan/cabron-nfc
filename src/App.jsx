@@ -13,7 +13,10 @@ import Footer from "./components/Footer";
 import BuyModal from "./components/BuyModal";
 import ProductDetailsModal from "./components/ProductDetailsModal";
 
-import Success from "./pages/Success";
+import Account from "./digital/Account";
+import Plans from "./digital/Plans";
+import PublicCard from "./digital/PublicCard";
+import "./digital/Digital.css";
 import Cancel from "./pages/Cancel";
 import Personalizada from "./pages/Personalizada";
 import LegalPage from "./pages/LegalPage";
@@ -102,7 +105,10 @@ export default function App() {
         />
 
         {/* RUTAS DE STRIPE */}
-        <Route path="/success" element={<Success />} />
+        <Route path="/success" element={<Account />} />
+        <Route path="/mi-tarjeta" element={<Account />} />
+        <Route path="/tarjetas-digitales" element={<Plans />} />
+        <Route path="/c/:id" element={<PublicCard />} />
         <Route path="/cancel" element={<Cancel />} />
 
         <Route path="/personalizada" element={<Personalizada />} />
